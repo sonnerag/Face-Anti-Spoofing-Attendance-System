@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - Attendance Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .form-section h3 {
+            margin-bottom: 20px;
+            color: #1e293b;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .photo-options {
+            margin: 20px 0;
+        }
+
+        .photo-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .photo-option.active {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .photo-option h4 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .photo-option p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .btn-info {
+            background: #3b82f6;
+        }
+
+        .photo-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px solid #e2e8f0;
+        }
+
+        .camera-preview {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .table th, .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .table tr:hover {
+            background: #f8fafc;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .back-btn {
+                position: static;
+                transform: none;
+                margin-bottom: 20px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="/" class="back-btn">← Back to Home</a>
+            <h1>👥 Manage Students</h1>
+            <p>Add and manage student information with photo capture</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h3>➕ Add New Student</h3>
+                <form id="addStudentForm">
+                    <div class="form-group">
+                        <label for="studentId">Student ID:</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentName">Full Name:</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student Photo:</label>
+                        
+                        <div class="photo-options">
+                            <!-- Option 1: File Upload -->
+                            <div class="photo-option" onclick="selectPhotoOption('upload')">
+                                <h4>📁 Upload Photo File</h4>
+                                <p>Select a photo from your computer</p>
+                                <input type="file" id="photoFile" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+                            </div>
+                            
+                            <!-- Option 2: Drag & Drop -->
+                            <div class="photo-option" id="dragDropArea" onclick="selectPhotoOption('dragdrop')" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                                <h4>🎯 Drag & Drop</h4>
+                                <p>Drag and drop a photo file here</p>
+                            </div>
+                            
+                            <!-- Option 3: Camera -->
+                            <div class="photo-option" onclick="selectPhotoOption('camera')">
+                                <h4>📸 Use Camera</h4>
+                                <p>Capture photo with your webcam</p>
+                            </div>
+                        </div>
+                        
+                        <div id="photoPreview" style="display: none;">
+                            <img id="previewImage" class="photo-preview" alt="Photo Preview">
+                            <button type="button" class="btn btn-danger" onclick="clearPhoto()">🗑️ Remove Photo</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">➕ Add Student</button>
+                </form>
+            </div>
+
+            <div class="form-section">
+                <h3>👥 Registered Students</h3>
+                <div id="studentsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCameraModal()">&times;</span>
+            <h3>📸 Capture Student Photo</h3>
+            <div id="cameraContainer">
+                <video id="cameraPreview" class="camera-preview" autoplay></video>
+                <canvas id="photoCanvas" style="display: none;"></canvas>
+                <div style="margin: 15px 0;">
+                    <button type="button" class="btn btn-success" onclick="capturePhoto()">📸 Capture Photo</button>
+                    <button type="button" class="btn btn-danger" onclick="closeCameraModal()">❌ Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class StudentManagement {
+            constructor() {
+                this.apiBase = '/api';
+                this.capturedPhoto = null;
+                this.cameraStream = null;
+                this.selectedOption = null;
+                
+                this.initializeElements();
+                this.setupEventListeners();
+                this.loadStudents();
+            }
+
+            initializeElements() {
+                // Initialize form elements
+            }
+
+            setupEventListeners() {
+                document.getElementById('addStudentForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addStudent();
+                });
+            }
+
+            async addStudent() {
+                const studentId = document.getElementById('studentId').value;
+                const studentName = document.getElementById('studentName').value;
+                
+                if (!this.capturedPhoto) {
+                    alert('Please add a student photo first!');
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${this.apiBase}/students`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            student_id: studentId,
+                            name: studentName,
+                            photo: this.capturedPhoto
+                        })
+                    });
+
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('Student added successfully!');
+                        document.getElementById('addStudentForm').reset();
+                        this.capturedPhoto = null;
+                        this.clearPhoto();
+                        this.loadStudents();
+                    } else {
+                        alert('Error: ' + result.error);
+                    }
+                } catch (error) {
+                    alert('Error adding student: ' + error.message);
+                }
+            }
+
+            async loadStudents() {
+                try {
+                    const response = await fetch(`${this.apiBase}/students`);
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        const studentsList = document.getElementById('studentsList');
+                        studentsList.innerHTML = '<table class="table"><thead><tr><th>ID</th><th>Name</th><th>Added</th></tr></thead><tbody></tbody></table>';
+                        
+                        const tbody = studentsList.querySelector('tbody');
+                        data.students.forEach(student => {
+                            const row = tbody.insertRow();
+                            row.innerHTML = `
+                                <td>${student.id}</td>
+                                <td>${student.name}</td>
+                                <td>${new Date(student.created_at).toLocaleDateString()}</td>
+                            `;
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error loading students:', error);
+                }
+            }
+
+            setPhoto(photoData) {
+                this.capturedPhoto = photoData;
+                const preview = document.getElementById('photoPreview');
+                const previewImg = document.getElementById('previewImage');
+                previewImg.src = photoData;
+                preview.style.display = 'block';
+            }
+
+            clearPhoto() {
+                this.capturedPhoto = null;
+                const preview = document.getElementById('photoPreview');
+                preview.style.display = 'none';
+            }
+        }
+
+        // Global functions
+        function selectPhotoOption(option) {
+            // Remove active class from all options
+            document.querySelectorAll('.photo-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            
+            // Add active class to selected option
+            event.currentTarget.classList.add('active');
+            
+            if (option === 'upload') {
+                document.getElementById('photoFile').click();
+            } else if (option === 'camera') {
+                openCameraModal();
+            }
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    app.setPhoto(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleDrop(event) {
+            event.preventDefault();
+            const dragDropArea = document.getElementById('dragDropArea');
+            dragDropArea.classList.remove('dragover');
+            
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        app.setPhoto(e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Please drop an image file (JPG, PNG, GIF)');
+                }
+            }
+        }
+
+        function handleDragOver(event) {
+            event.preventDefault();
+            const dragDropArea = document.getElementById('dragDropArea');
+            dragDropArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(event) {
+            event.preventDefault();
+            const dragDropArea = document.getElementById('dragDropArea');
+            dragDropArea.classList.remove('dragover');
+        }
+
+        function clearPhoto() {
+            app.clearPhoto();
+            document.querySelectorAll('.photo-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+        }
+
+        async function openCameraModal() {
+            const modal = document.getElementById('cameraModal');
+            modal.style.display = 'block';
+            
+            try {
+                app.cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { width: 640, height: 480 } 
+                });
+                document.getElementById('cameraPreview').srcObject = app.cameraStream;
+            } catch (error) {
+                alert('Could not access camera. Please try uploading a photo file instead.');
+                closeCameraModal();
+            }
+        }
+
+        function closeCameraModal() {
+            const modal = document.getElementById('cameraModal');
+            modal.style.display = 'none';
+            
+            if (app.cameraStream) {
+                app.cameraStream.getTracks().forEach(track => track.stop());
+                app.cameraStream = null;
+            }
+        }
+
+        function capturePhoto() {
+            const canvas = document.getElementById('photoCanvas');
+            const video = document.getElementById('cameraPreview');
+            const context = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0);
+            
+            const photoData = canvas.toDataURL('image/jpeg');
+            app.setPhoto(photoData);
+            closeCameraModal();
+        }
+
+        // Initialize the app
+        let app;
+        document.addEventListener('DOMContentLoaded', () => {
+            app = new StudentManagement();
+        });
+    </script>
+</body>
+</html>
